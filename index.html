@@ -264,13 +264,19 @@ footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-
 .split.pre~.eyebrow::before,.eyebrow.pre::before{width:0}
 .marquee{transition:transform .3s}
 .btn,.chip{will-change:transform}
-.intro{position:fixed;inset:0;z-index:90;background:var(--ink);display:grid;place-items:center;transition:opacity .6s ease,visibility .6s}
-.intro.done{opacity:0;visibility:hidden}
-.leader{position:relative;width:min(46vw,260px);aspect-ratio:1;border-radius:50%;border:1px solid var(--line);display:grid;place-items:center;overflow:hidden}
-.leader::before{content:"";position:absolute;inset:0;background:conic-gradient(rgba(236,230,220,.14) var(--a,0deg),transparent 0)}
-.leader::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:var(--line)}
-.leader b{position:relative;font-family:var(--f-display);font-weight:900;font-size:min(30vw,170px);line-height:1;color:var(--paper)}
-.intro .mono{position:absolute;bottom:calc(env(safe-area-inset-bottom,0px) + 28px);color:var(--mute)}
+.intro{position:fixed;inset:0;z-index:90;pointer-events:auto}
+.intro .half{position:absolute;left:0;right:0;height:50.5%;background:var(--ink);transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
+.intro .top{top:0}.intro .bot{bottom:0}
+.intro .card{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:14px;text-align:center;transition:opacity .5s ease}
+.intro .name{font-family:var(--f-display);font-weight:500;text-transform:uppercase;letter-spacing:.42em;font-size:clamp(18px,2.4vw,30px);color:var(--paper);padding-left:.42em;opacity:0;animation:inName 1s .15s ease forwards}
+.intro .rule{width:min(260px,50vw);height:1px;background:var(--tungsten);transform:scaleX(0);animation:inRule .9s .35s cubic-bezier(.16,1,.3,1) forwards}
+.intro .role{font-family:var(--f-mono);font-size:11px;letter-spacing:.3em;text-transform:uppercase;color:var(--mute);padding-left:.3em;opacity:0;animation:inName .8s .55s ease forwards}
+@keyframes inName{from{opacity:0;letter-spacing:.7em}to{opacity:1}}
+@keyframes inRule{to{transform:scaleX(1)}}
+.intro.open .card{opacity:0}
+.intro.open .top{transform:translateY(-100%)}
+.intro.open .bot{transform:translateY(100%)}
+.intro.open{pointer-events:none}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
@@ -291,7 +297,7 @@ body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
 <body>
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
-<div class="intro" id="intro" aria-hidden="true"><div class="leader" id="leader"><b id="leaderN">3</b></div><span class="mono">Savan Eluri · Showreel 2026 · Click to skip</span></div>
+<div class="intro" id="intro" aria-hidden="true"><div class="half top"></div><div class="half bot"></div><div class="card"><span class="name">Savan Eluri</span><span class="rule"></span><span class="role">Cinematographer</span></div></div>
 <div class="cursor" aria-hidden="true"><span>PLAY</span></div>
 
 <nav class="nav wrap" aria-label="Main">
@@ -638,14 +644,11 @@ if(fine){
 }
 
 
-/* ---------- intro: film leader countdown ---------- */
+/* ---------- intro: title card, then letterbox opens ---------- */
 (()=>{const intro=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(_){}
   if(reduce||seen){intro.remove();return}
-  const ld=document.getElementById('leader'),n=document.getElementById('leaderN'),t0=performance.now(),D=1500;
-  const end=()=>{intro.classList.add('done');try{sessionStorage.setItem('introSeen','1')}catch(_){}setTimeout(()=>intro.remove(),700)};
-  intro.addEventListener('click',end);
-  const tick=t=>{const e=t-t0;if(intro.classList.contains('done'))return;const k=Math.min(2,Math.floor(e/(D/3)));n.textContent=3-k;ld.style.setProperty('--a',((e%(D/3))/(D/3)*360)+'deg');if(e<D)requestAnimationFrame(tick);else end()};
-  requestAnimationFrame(tick)})();
+  let gone=false;const end=()=>{if(gone)return;gone=true;intro.classList.add('open');try{sessionStorage.setItem('introSeen','1')}catch(_){}setTimeout(()=>intro.remove(),1200)};
+  intro.addEventListener('click',end);setTimeout(end,1700)})();
 
 /* ---------- headline word reveals ---------- */
 document.querySelectorAll('section h2').forEach(h=>{
