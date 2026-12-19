@@ -31,6 +31,10 @@
 }
 </script>
 <meta name="theme-color" content="#0d0c0b">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
 <style>img{max-width:100%}[hidden]{display:none!important}body{margin:0}</style>
 <title>Savan Eluri – Cinematographer | Xelom Films</title>
 <meta name="description" content="Savan Eluri, freelance cinematographer. Wedding, church and event films, shot on Sony α7S III.">
@@ -424,7 +428,7 @@ body.has-cursor .reels-row{cursor:grab}body.has-cursor .reels-row.dragging{curso
 <div class="cursor" aria-hidden="true"><span>PLAY</span></div><div class="cursor-dot" aria-hidden="true"></div>
 
 <nav class="nav wrap" aria-label="Main">
-  <a class="brand" href="#top"><span data-brand>Xelom</span><span class="dotc">.</span></a>
+  <a class="brand" href="/" aria-label="Xelom Films, home"><span data-brand>Xelom</span><span class="dotc">.</span></a>
   <ul class="mono">
     <li><a class="l" href="#reel" data-tr>Reel</a></li>
     <li><a class="l" href="#work" data-tr>Work</a></li>
@@ -636,8 +640,17 @@ body.has-cursor .reels-row{cursor:grab}body.has-cursor .reels-row.dragging{curso
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 /* smooth scrolling (desktop wheel/trackpad; touch stays native) */
-const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.09,wheelMultiplier:.9,anchors:true,autoRaf:false}):null;
+const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.09,wheelMultiplier:.9,autoRaf:false}):null;
 const lockScroll=on=>{if(lenis)on?lenis.stop():lenis.start()};
+/* in-page links scroll smoothly and keep the address bar clean (no #top, #work...) */
+const scrollToY=y=>{if(lenis)lenis.scrollTo(y,{duration:1.4});else scrollTo({top:y,behavior:reduce?'auto':'smooth'})};
+const cleanUrl=()=>{if(location.hash)history.replaceState(null,'',location.pathname+location.search)};
+document.addEventListener('click',e=>{if(e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
+  const a=e.target.closest('a[href]');if(!a)return;const h=a.getAttribute('href');
+  if(h==='/'||h==='#top'){e.preventDefault();cleanUrl();scrollToY(0);return}
+  if(h.length>1&&h[0]==='#'){const t=document.getElementById(h.slice(1));if(!t)return;e.preventDefault();cleanUrl();
+    scrollToY(Math.max(0,t.getBoundingClientRect().top+scrollY))}});
+if(location.hash){const t=document.getElementById(location.hash.slice(1));cleanUrl();if(t)requestAnimationFrame(()=>t.scrollIntoView())}
 
 /* ---------- content ---------- */
 const FILMS={
