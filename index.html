@@ -16,17 +16,43 @@
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
-  "@type": "Person",
-  "name": "Savan Eluri",
-  "jobTitle": "Freelance Cinematographer",
-  "url": "https://xelomfilms.com.de/",
-  "image": "https://xelomfilms.com.de/og.jpg",
-  "email": "mailto:savaneluri@gmail.com",
-  "address": {"@type": "PostalAddress", "addressLocality": "Würzburg", "addressCountry": "DE"},
-  "sameAs": [
-    "https://www.linkedin.com/in/savaneluri/",
-    "https://www.instagram.com/xelom.jpg/",
-    "https://www.youtube.com/@Therealsavann"
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://xelomfilms.com.de/#savan",
+      "name": "Savan Eluri",
+      "alternateName": ["Savan", "Xelom", "Saventure"],
+      "jobTitle": "Freelance Cinematographer",
+      "description": "Freelance cinematographer and filmmaker based in Würzburg, Germany. Wedding, church, event and brand films across Europe.",
+      "url": "https://xelomfilms.com.de/",
+      "image": "https://xelomfilms.com.de/og.jpg",
+      "email": "mailto:savaneluri@gmail.com",
+      "address": {"@type": "PostalAddress", "addressLocality": "Würzburg", "addressCountry": "DE"},
+      "knowsAbout": ["Cinematography", "Wedding films", "Church films", "Brand films", "Color grading"],
+      "worksFor": {"@id": "https://xelomfilms.com.de/#xelom"},
+      "sameAs": [
+        "https://www.instagram.com/xelom.jpg/",
+        "https://www.youtube.com/@Therealsavann",
+        "https://www.linkedin.com/in/savaneluri/"
+      ]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://xelomfilms.com.de/#xelom",
+      "name": "Xelom Films",
+      "url": "https://xelomfilms.com.de/",
+      "logo": "https://xelomfilms.com.de/icon-512.png",
+      "founder": {"@id": "https://xelomfilms.com.de/#savan"},
+      "sameAs": ["https://www.instagram.com/xelom.jpg/"]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://xelomfilms.com.de/#site",
+      "name": "Savan Eluri – Xelom Films",
+      "alternateName": ["Xelom Films", "Savan Eluri"],
+      "url": "https://xelomfilms.com.de/",
+      "publisher": {"@id": "https://xelomfilms.com.de/#savan"}
+    }
   ]
 }
 </script>
@@ -614,9 +640,9 @@ body.has-cursor .reels-row{cursor:grab}body.has-cursor .reels-row.dragging{curso
     </ol>
   </div>
   <div class="socials">
-    <a class="btn" href="https://www.instagram.com/xelom.jpg/" target="_blank" rel="noopener">Instagram ↗</a>
-    <a class="btn" href="https://www.youtube.com/@Therealsavann" target="_blank" rel="noopener">YouTube ↗</a>
-    <a class="btn" href="https://www.linkedin.com/in/savaneluri/" target="_blank" rel="noopener">LinkedIn ↗</a>
+    <a class="btn" href="https://www.instagram.com/xelom.jpg/" target="_blank" rel="me noopener">Instagram · @xelom.jpg ↗</a>
+    <a class="btn" href="https://www.youtube.com/@Therealsavann" target="_blank" rel="me noopener">YouTube · Saventure ↗</a>
+    <a class="btn" href="https://www.linkedin.com/in/savaneluri/" target="_blank" rel="me noopener">LinkedIn ↗</a>
   </div>
 </section>
 
@@ -703,7 +729,6 @@ const RING_FILMS=['daylight','zion','audi','redsky','valley','aalen','night','tr
 /* brand name in one place */
 const BRAND='Xelom';
 document.querySelectorAll('[data-brand]').forEach(el=>el.textContent=BRAND);
-document.title=BRAND+' Films';
 
 /* lightbox */
 const lb=document.getElementById('lightbox'),lbV=document.getElementById('lbVideo'),lbCap=document.getElementById('lbCap');
