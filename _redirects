@@ -1,0 +1,2 @@
+# Serve the Google verification file at its .html address without Cloudflare's clean-URL redirect
+/googleb4813ac6aad2311e.html /googleb4813ac6aad2311e 200
