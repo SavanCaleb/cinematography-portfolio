@@ -1,0 +1,7 @@
+# Old Netlify address forwards permanently to the main domain.
+# Only matches the netlify.app host, so Cloudflare Pages (which ignores this file) never loops.
+[[redirects]]
+  from = "https://xelomfilms.netlify.app/*"
+  to = "https://xelomfilms.com.de/:splat"
+  status = 301
+  force = true
