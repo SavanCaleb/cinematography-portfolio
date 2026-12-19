@@ -55,6 +55,10 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
+html.lenis,html.lenis body{height:auto}
+html.lenis{scroll-behavior:auto}
+.lenis.lenis-stopped{overflow:clip}
+.lenis [data-lenis-prevent]{overscroll-behavior:contain}
 body{background:var(--ink);color:var(--paper);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 ::selection{background:var(--tungsten);color:var(--ink)}
@@ -64,14 +68,14 @@ a{color:inherit}
 :focus-visible{outline:2px solid var(--tungsten);outline-offset:3px}
 
 /* grain + vignette */
-.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");animation:grain 1s steps(6) infinite}
+.grain{position:fixed;inset:-50%;width:200%;height:200%;pointer-events:none;z-index:60;opacity:.05;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
 @keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-4%)}60%{transform:translate(-4%,-1%)}80%{transform:translate(3%,3%)}100%{transform:translate(0,0)}}
 
 /* nav */
 .nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:calc(env(safe-area-inset-top,0px) + 18px);padding-bottom:18px;mix-blend-mode:difference}
-.brand{font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
+.brand{display:inline-block;transition:transform .5s cubic-bezier(.16,1,.3,1);font-family:var(--f-display);font-weight:900;font-size:22px;letter-spacing:.04em;text-transform:uppercase;text-decoration:none}
 .brand .dotc{color:var(--tungsten)}
-.nav ul{display:flex;gap:clamp(14px,3vw,34px);list-style:none;margin:0;padding:0}
+.nav ul{display:flex;gap:clamp(14px,2.4vw,34px);list-style:none;margin:0 auto;padding:0}
 .nav a.l{text-decoration:none;position:relative}
 .nav a.l::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:1px;background:currentColor;transition:right .4s cubic-bezier(.7,0,.2,1)}
 .nav a.l:hover::after{right:0}
@@ -80,32 +84,28 @@ a{color:inherit}
 @keyframes blink{50%{opacity:.15}}
 .nav{transition:background .4s,backdrop-filter .4s}
 .nav.solid{mix-blend-mode:normal;background:rgba(13,12,11,.72);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-@media (max-width:720px){.nav ul{display:none}}
+@media (max-width:1100px){.nav .rec{display:none}}
+@media (max-width:760px){.nav ul{display:none}}
 
 /* hero */
 .hero{position:relative;height:clamp(560px,92svh,980px);overflow:hidden;isolation:isolate}
 #stage{position:absolute;inset:0;width:100%;height:100%;display:block;z-index:0}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 55%,transparent 35%,rgba(13,12,11,.85) 100%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(13,12,11,.92) 7%,rgba(13,12,11,.55) 30%,rgba(13,12,11,0) 58%),linear-gradient(90deg,rgba(13,12,11,.55) 0%,rgba(13,12,11,0) 45%),radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(13,12,11,.8) 100%)}
 .letterbox{position:absolute;left:0;right:0;height:7%;background:var(--ink);z-index:3;pointer-events:none}
 .letterbox.t{top:0}.letterbox.b{bottom:0}
-.hud{position:absolute;inset:0;z-index:4;pointer-events:none}
-.hud .c{position:absolute;width:26px;height:26px;border:1px solid var(--paper);opacity:.55}
-.hud .tl{top:12%;left:max(var(--gutter),env(safe-area-inset-left,0px));border-right:0;border-bottom:0}
-.hud .tr{top:12%;right:max(var(--gutter),env(safe-area-inset-right,0px));border-left:0;border-bottom:0}
-.hud .bl{bottom:12%;left:max(var(--gutter),env(safe-area-inset-left,0px));border-right:0;border-top:0}
-.hud .br{bottom:12%;right:max(var(--gutter),env(safe-area-inset-right,0px));border-left:0;border-top:0}
-.hud .meta{position:absolute;bottom:calc(12% + 36px);right:max(var(--gutter),env(safe-area-inset-right,0px));text-align:right;color:var(--mute);display:grid;gap:4px}
-.hud .meta b{color:var(--paper);font-weight:500}
-.hero-copy{position:absolute;z-index:5;left:0;right:0;bottom:calc(7% + clamp(28px,6vh,70px));pointer-events:none}
+.hero-copy{position:absolute;z-index:5;left:0;right:0;bottom:calc(7% + 28px);pointer-events:none}
 .hero h1{font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-height:.82;letter-spacing:-.005em;margin:0;font-size:clamp(64px,14.5vw,230px)}
 .hero h1 .row{display:block;overflow:hidden}
 .hero h1 .row span{display:inline-block;animation:rise 1.3s cubic-bezier(.16,1,.3,1) both}
 .hero h1 .row:nth-child(2) span{animation-delay:.12s}
 .hero h1 .out{-webkit-text-stroke:1.5px var(--paper);color:transparent}
 @keyframes rise{from{transform:translateY(105%)}to{transform:none}}
-.hero .sub{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:22px;color:var(--paper)}
+.hero-foot{display:flex;justify-content:space-between;align-items:center;gap:12px 32px;margin-top:clamp(20px,3vh,32px);padding-top:16px;border-top:1px solid var(--line)}
+.hero .sub{display:flex;flex-wrap:wrap;gap:8px 28px;color:var(--paper)}
+.hero .meta{color:var(--mute);white-space:nowrap;font-variant-numeric:tabular-nums}
+.hero .meta b{color:var(--paper);font-weight:500}
+@media (max-width:1100px){.hero .meta{display:none}}
 .hero .sub .dot{color:var(--tungsten)}
-.hint{position:absolute;z-index:5;top:calc(7% + 54px);left:max(var(--gutter),env(safe-area-inset-left,0px));color:var(--mute)}
 .frame-label{position:absolute;z-index:6;pointer-events:none;padding:6px 10px;background:var(--paper);color:var(--ink);font-family:var(--f-mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;opacity:0;transform:translate(14px,14px);transition:opacity .2s}
 
 /* marquee */
@@ -123,8 +123,9 @@ h2{font-family:var(--f-display);font-weight:900;text-transform:uppercase;line-he
 h2 .out{color:transparent;-webkit-text-stroke:1.2px var(--paper)}
 
 /* reel */
-.reel-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:24px;margin-bottom:40px}
-.reel-head p{max-width:42ch;color:var(--mute);margin:0}
+.reel-head{display:grid;grid-template-columns:minmax(0,1fr);gap:24px;margin-bottom:40px}
+.reel-head p{max-width:46ch;color:var(--mute);margin:0;font-size:17px;line-height:1.6}
+@media (min-width:1200px){.reel-head{grid-template-columns:minmax(0,1fr) minmax(0,38ch);align-items:end;column-gap:64px}.reel-head p{padding-bottom:.4em}}
 .reel{all:unset;box-sizing:border-box;cursor:pointer;width:100%;position:relative;display:block;aspect-ratio:2.39/1;max-width:100%;overflow:hidden;background:var(--ink-2);text-decoration:none;border-radius:2px}
 .reel video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.4s cubic-bezier(.16,1,.3,1),filter .6s}
 .reel:hover video{transform:scale(1.05);filter:saturate(1.2)}
@@ -169,14 +170,20 @@ h2 .out{color:transparent;-webkit-text-stroke:1.2px var(--paper)}
 .card .cap .mono{color:var(--mute);text-align:right}
 @media (max-width:760px){.card,.card.feature,.work-grid.filtered .card{grid-column:1 / -1}}
 .filters{display:flex;flex-wrap:wrap;gap:10px;margin-top:40px}
-.chip{appearance:none;background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.chip{appearance:none;background:transparent;color:var(--paper);border:1px solid var(--line);border-radius:999px;padding:10px 16px;cursor:pointer;transition:background .3s,color .3s,border-color .3s,transform .5s cubic-bezier(.16,1,.3,1)}
 .chip:hover{border-color:var(--paper)}
 .chip[aria-pressed="true"]{background:var(--paper);color:var(--ink);border-color:var(--paper)}
 .work-grid{margin-top:32px}
 .reels{padding-top:0}
 .reels-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px}
 .rnav{display:flex;gap:10px}
-.reels-row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:16px;scrollbar-width:thin;min-width:0}
+.reels-row{display:flex;gap:24px;overflow-x:auto;scroll-snap-type:x mandatory;margin-top:40px;padding-bottom:4px;scrollbar-width:none;min-width:0;overscroll-behavior-x:contain}
+.reels-row::-webkit-scrollbar{display:none}
+.reels-row.dragging{scroll-snap-type:none;user-select:none}
+.rtrack{position:relative;height:22px;margin-top:20px;cursor:pointer;touch-action:none}
+.rtrack::before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:var(--line)}
+.rtrack i{position:absolute;left:0;top:50%;height:3px;margin-top:-1px;border-radius:2px;background:var(--paper);width:30%;will-change:transform;transition:height .25s,margin .25s}
+.rtrack:hover i,.rtrack.dragging i{height:5px;margin-top:-2px}
 .vcard{all:unset;box-sizing:border-box;cursor:pointer;flex:0 0 clamp(220px,24vw,320px);scroll-snap-align:start;color:var(--paper);perspective:900px;min-width:0}
 .vcard .tilt{position:relative;overflow:hidden;border-radius:14px;aspect-ratio:9/16;transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .vcard img,.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.16,1,.3,1),opacity .5s}
@@ -225,21 +232,28 @@ h2 .out{color:transparent;-webkit-text-stroke:1.2px var(--paper)}
 .contact h2{font-size:clamp(56px,12vw,200px)}
 .mail{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:44px}
 .mail .addr{font-family:var(--f-display);font-weight:700;font-size:clamp(26px,4.6vw,64px);text-transform:lowercase;user-select:all;word-break:break-all}
-.btn{appearance:none;border:1px solid var(--paper);background:transparent;color:var(--paper);padding:14px 22px;border-radius:999px;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .3s,color .3s,border-color .3s}
+.btn{appearance:none;border:1px solid var(--paper);background:transparent;color:var(--paper);padding:14px 22px;border-radius:999px;font-family:var(--f-mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .3s,color .3s,border-color .3s,transform .5s cubic-bezier(.16,1,.3,1)}
 .btn:hover{background:var(--tungsten);border-color:var(--tungsten);color:var(--ink)}
 .socials{display:flex;flex-wrap:wrap;gap:12px;margin-top:40px}
 footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-area-inset-bottom,0px));display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;color:var(--mute)}
 
 /* cursor */
-.cursor{position:fixed;left:0;top:0;z-index:70;pointer-events:none;width:14px;height:14px;margin:-7px 0 0 -7px;border-radius:50%;background:var(--paper);mix-blend-mode:difference;transition:width .35s cubic-bezier(.16,1,.3,1),height .35s cubic-bezier(.16,1,.3,1),margin .35s cubic-bezier(.16,1,.3,1);display:grid;place-items:center}
-.cursor span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);white-space:nowrap;font-family:var(--f-mono);font-size:11px;letter-spacing:.14em;color:var(--paper);opacity:0;transition:opacity .2s}
-.cursor.big{width:44px;height:44px;margin:-22px 0 0 -22px;background:transparent;border:1px solid var(--paper)}
+.cursor,.cursor-dot{position:fixed;left:0;top:0;pointer-events:none;border-radius:50%;opacity:0;transition:opacity .3s}
+.cursor-dot{z-index:71;width:6px;height:6px;margin:-3px 0 0 -3px;background:var(--paper);mix-blend-mode:difference}
+.cursor{z-index:70;width:36px;height:36px;margin:-18px 0 0 -18px;border:1px solid rgba(236,230,220,.55);display:grid;place-items:center;transition:opacity .3s,width .45s cubic-bezier(.16,1,.3,1),height .45s cubic-bezier(.16,1,.3,1),margin .45s cubic-bezier(.16,1,.3,1),background .3s,border-color .3s}
+.cursor span{font-family:var(--f-mono);font-size:10px;letter-spacing:.16em;padding-left:.16em;color:var(--paper);opacity:0;transition:opacity .2s;white-space:nowrap}
+.cursor.big{width:76px;height:76px;margin:-38px 0 0 -38px;background:rgba(13,12,11,.35);border-color:var(--paper);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 .cursor.big span{opacity:1}
-@media (hover:none),(pointer:coarse){.cursor{display:none}}
+.cursor.down{width:28px;height:28px;margin:-14px 0 0 -14px}
+.cursor.big.down{width:66px;height:66px;margin:-33px 0 0 -33px}
+body.cur-on .cursor,body.cur-on .cursor-dot{opacity:1}
+body.cur-on.lb-open .cursor,body.cur-on.lb-open .cursor-dot{opacity:0}
+body.cur-on .cursor.big+.cursor-dot{opacity:0}
+@media (hover:none),(pointer:coarse){.cursor,.cursor-dot{display:none}}
 @media (hover:hover) and (pointer:fine){body.has-cursor,body.has-cursor a,body.has-cursor button{cursor:none}}
 
 .reveal{transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s}
-.reveal.pre{transform:translateY(40px);opacity:.25}
+.reveal.pre{transform:translateY(48px);opacity:0}
 
 
 /* story */
@@ -288,7 +302,6 @@ footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-
 .split.pre .wd>span{transform:translateY(105%)}
 .eyebrow::before{transition:width .9s cubic-bezier(.16,1,.3,1) .2s}
 .split.pre~.eyebrow::before,.eyebrow.pre::before{width:0}
-.marquee{transition:transform .3s}
 .btn,.chip{will-change:transform}
 .intro{position:fixed;inset:0;z-index:90;pointer-events:auto}
 .intro .half{position:absolute;left:0;right:0;height:50.5%;background:var(--ink);transition:transform 1.1s cubic-bezier(.77,0,.18,1)}
@@ -304,7 +317,7 @@ footer{border-top:1px solid var(--line);padding-block:28px calc(28px + env(safe-
 .intro.open .bot{transform:translateY(100%)}
 .intro.open{pointer-events:none}
 
-.lang{display:inline-flex;border:1px solid rgba(236,230,220,.4);border-radius:999px;padding:3px;gap:2px;margin-left:auto}
+.lang{display:inline-flex;border:1px solid rgba(236,230,220,.4);border-radius:999px;padding:3px;gap:2px}
 .lang button{appearance:none;border:0;background:transparent;color:var(--paper);font:inherit;font-size:11px;letter-spacing:.12em;padding:6px 10px;border-radius:999px;cursor:pointer;transition:background .3s,color .3s}
 .lang button[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
 .nav .rec{margin-left:18px}
@@ -326,7 +339,7 @@ body.menu-open .nav{mix-blend-mode:normal}
 @media (max-width:760px){
   .menu-btn{display:inline-flex;appearance:none;background:transparent;border:1px solid var(--paper);color:var(--paper);border-radius:999px;padding:9px 16px;font-size:11px;cursor:pointer}
   .nav .rec{display:none}
-  .lang{margin-right:8px}
+  .lang{margin-left:auto;margin-right:8px}
   .lang button{padding:6px 9px}
   .nav{mix-blend-mode:normal;background:linear-gradient(rgba(13,12,11,.75),rgba(13,12,11,0))}
   .nav.solid{background:rgba(13,12,11,.82)}
@@ -334,11 +347,12 @@ body.menu-open .nav{mix-blend-mode:normal}
   .hero{height:auto;min-height:0;aspect-ratio:auto;padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
   .hero-vid{display:block;position:relative;width:100%;aspect-ratio:4/5;max-width:100%;object-fit:cover;z-index:0}
   .hero::after{background:linear-gradient(180deg,transparent 35%,rgba(13,12,11,.55) 62%,var(--ink) 88%)}
-  .letterbox,.hud,.hint,.frame-label{display:none}
+  .letterbox,.frame-label{display:none}
   .hero-copy{position:relative;bottom:auto;margin-top:-34vw;padding-bottom:28px}
   .hero h1{font-size:23vw;line-height:.84}
   .hero h1 .out{-webkit-text-stroke:1.2px var(--paper)}
-  .hero .sub{flex-direction:column;gap:6px;margin-top:16px;font-size:11px}
+  .hero-foot{margin-top:16px;padding-top:12px}
+  .hero .sub{flex-direction:column;gap:6px;font-size:11px}
   /* sections */
   section{padding-block:72px}
   h2{font-size:clamp(42px,12.5vw,64px)}
@@ -366,6 +380,7 @@ body.menu-open .nav{mix-blend-mode:normal}
   .reels-row{gap:14px;margin-top:24px;margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));scroll-padding-inline:max(16px,env(safe-area-inset-left,0px))}
   .vcard{flex-basis:62vw}
   .rnav{display:none}
+  .rtrack{margin-top:12px}
   .svc .name{font-size:30px}
   .svc .body p{font-size:15px}
   .portraits{padding-bottom:22%;padding-right:16%}
@@ -396,6 +411,7 @@ body.menu-open .nav{mix-blend-mode:normal}
 .lb-cap{color:var(--mute)}
 .lb-close{position:absolute;top:calc(env(safe-area-inset-top,0px) + 16px);right:max(16px,env(safe-area-inset-right,0px))}
 body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
+body.has-cursor .reels-row{cursor:grab}body.has-cursor .reels-row.dragging{cursor:grabbing}
 </style>
 
 </head>
@@ -403,7 +419,7 @@ body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
 <div class="grain" aria-hidden="true"></div>
 <div class="progress" aria-hidden="true"><i id="prog"></i></div>
 <div class="intro" id="intro" aria-hidden="true"><div class="half top"></div><div class="half bot"></div><div class="card"><span class="name">Savan Eluri</span><span class="rule"></span><span class="role" data-tr>Cinematographer</span></div></div>
-<div class="cursor" aria-hidden="true"><span>PLAY</span></div>
+<div class="cursor" aria-hidden="true"><span>PLAY</span></div><div class="cursor-dot" aria-hidden="true"></div>
 
 <nav class="nav wrap" aria-label="Main">
   <a class="brand" href="#top"><span data-brand>Xelom</span><span class="dotc">.</span></a>
@@ -432,20 +448,14 @@ body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
   <video class="hero-vid" id="heroVid" muted loop playsinline preload="none" poster="media/reel-poster.jpg" aria-hidden="true"></video>
   <canvas id="stage" aria-label="A ring of frames from Savan's wedding and church films that turns as you scroll and leans toward your cursor"></canvas>
   <div class="letterbox t"></div><div class="letterbox b"></div>
-  <div class="hud mono" aria-hidden="true">
-    <i class="c tl"></i><i class="c tr"></i><i class="c bl"></i><i class="c br"></i>
-    <div class="meta">
-      <span>TC <b id="tc">00:00:00:00</b></span>
-      <span>α7S III · S-Log3 · 5600K</span>
-      <span>4K · 29.97 fps</span>
-    </div>
-  </div>
-  <p class="hint mono" data-tr>Move · Scroll · Hover a frame</p>
   <div class="hero-copy wrap">
     <h1><span class="row"><span>Savan</span></span><span class="row"><span class="out">Eluri</span></span></h1>
-    <div class="sub mono">
-      <span data-tr>Cinematographer <span class="dot">/</span> Weddings, brands &amp; stories</span>
-      <span data-tr>Based in Germany · Available across Europe</span>
+    <div class="hero-foot">
+      <div class="sub mono">
+        <span data-tr>Cinematographer <span class="dot">/</span> Weddings, brands &amp; stories</span>
+        <span data-tr>Based in Germany · Available across Europe</span>
+      </div>
+      <div class="meta mono" aria-hidden="true">TC <b id="tc">00:00:00:00</b> · α7S III · S-Log3 · 4K</div>
     </div>
   </div>
   <div class="frame-label" id="frameLabel"></div>
@@ -462,7 +472,7 @@ body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
       <p class="eyebrow mono">Showreel 2026</p>
       <h2 data-tr>Moments that <span class="out">matter</span></h2>
     </div>
-    <p data-tr>Vows and first kisses, a wine commercial in the vineyards, the Alps, the Himalaya, an Audi quattro and a lot of sunsets. Thirty-eight seconds from this year's work.</p>
+    <p data-tr>Weddings, church films, brand work and journeys from the Alps to the Himalaya. Thirty-eight seconds from this year's work.</p>
   </div>
   <button class="reel" type="button" data-cursor="PLAY" data-film="reel" aria-label="Play showreel">
     <video id="reelVideo" src="media/reel.mp4" poster="media/reel-poster.jpg" muted loop playsinline autoplay preload="metadata"></video>
@@ -491,7 +501,8 @@ body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
     </div>
     <div class="rnav"><button class="btn" id="rPrev" type="button" aria-label="Previous reel">←</button><button class="btn" id="rNext" type="button" aria-label="Next reel">→</button></div>
   </div>
-  <div class="reels-row" id="reelsRow" tabindex="0" aria-label="Vertical reels, use arrow keys to scroll"></div>
+  <div class="reels-row" id="reelsRow" tabindex="0" data-cursor="DRAG" aria-label="Vertical reels, use arrow keys to scroll"></div>
+  <div class="rtrack" id="rTrack" aria-hidden="true"><i></i></div>
 </section>
 
 <div class="marquee" aria-hidden="true"><div class="track" style="animation-direction:reverse">
@@ -618,9 +629,13 @@ body.has-cursor .lightbox,body.has-cursor .lightbox *{cursor:auto}
 </div>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="vendor/lenis.min.js"></script>
 <script>
 (() => {
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* smooth scrolling (desktop wheel/trackpad; touch stays native) */
+const lenis=(!reduce&&window.Lenis)?new Lenis({lerp:.09,wheelMultiplier:.9,anchors:true,autoRaf:false}):null;
+const lockScroll=on=>{if(lenis)on?lenis.stop():lenis.start()};
 
 /* ---------- content ---------- */
 const FILMS={
@@ -648,8 +663,8 @@ const FILMS={
   forest:{t:'Into the Green',k:'Hiking film',c:'travel',src:'media/forest.mp4',poster:'media/forest-poster.jpg'},
   bread:{t:'Bread of Life',k:'Café promo · Reel',src:'media/bread-of-life.mp4',poster:'media/bread-of-life-poster.jpg',v:1},
   laced:{t:'Laced',k:'Streetwear · Reel',src:'media/laced.mp4',poster:'media/laced-poster.jpg',v:1},
-  street:{t:'Street Talk',k:'Streetwear · Reel',src:'media/street.mp4',poster:'media/street-poster.jpg',v:1},
-  whitered:{t:'White & Red',k:'Party · Reel',src:'media/white-red.mp4',poster:'media/white-red-poster.jpg',v:1},
+  street:{t:'Second Life',k:'Thrift start-up · Brand promo',src:'media/street.mp4',poster:'media/street-poster.jpg',v:1},
+  whitered:{t:'Artflix Den',k:'Art studio promo · Bangalore',src:'media/white-red.mp4',poster:'media/white-red-poster.jpg',v:1},
   ridepov:{t:'Ride POV',k:'Moto · Reel',src:'media/ride-pov.mp4',poster:'media/ride-pov-poster.jpg',v:1},
 };
 const WORK=['zion','frankenwein','spiti','alpine','audi','daylight','aalen','fireworks','exodus','redsky','rothenburg','trail','straub','night','valley','proverbs','rain','forest'];
@@ -674,8 +689,8 @@ document.title=BRAND+' Films';
 /* lightbox */
 const lb=document.getElementById('lightbox'),lbV=document.getElementById('lbVideo'),lbCap=document.getElementById('lbCap');
 let lastFocus=null;
-function openFilm(id){const f=FILMS[id];if(!f)return;lastFocus=document.activeElement;lbV.src=f.src;lbV.poster=f.poster;lbCap.textContent=f.t+' · '+f.k;lb.classList.toggle('vert',!!f.v);lb.hidden=false;document.body.style.overflow='hidden';lbV.play().catch(()=>{});document.getElementById('lbClose').focus()}
-function closeFilm(){lbV.pause();lbV.removeAttribute('src');lbV.load();lb.hidden=true;document.body.style.overflow='';if(lastFocus)lastFocus.focus()}
+function openFilm(id){const f=FILMS[id];if(!f)return;lastFocus=document.activeElement;lbV.src=f.src;lbV.poster=f.poster;lbCap.textContent=f.t+' · '+f.k;lb.classList.toggle('vert',!!f.v);lb.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('lb-open');lockScroll(true);lbV.play().catch(()=>{});document.getElementById('lbClose').focus()}
+function closeFilm(){lbV.pause();lbV.removeAttribute('src');lbV.load();lb.hidden=true;document.body.style.overflow='';document.body.classList.remove('lb-open');lockScroll(false);if(lastFocus)lastFocus.focus()}
 document.getElementById('lbClose').addEventListener('click',closeFilm);
 lb.addEventListener('click',e=>{if(e.target===lb)closeFilm()});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!lb.hidden)closeFilm()});
@@ -717,6 +732,22 @@ const step=dir=>{const c=rr.querySelector('.vcard');rr.scrollBy({left:dir*(c.off
 document.getElementById('rPrev').addEventListener('click',()=>step(-1));
 document.getElementById('rNext').addEventListener('click',()=>step(1));
 rr.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){e.preventDefault();step(1)}if(e.key==='ArrowLeft'){e.preventDefault();step(-1)}});
+/* progress bar under the strip, draggable like a scrollbar */
+const rTrack=document.getElementById('rTrack'),rThumb=rTrack.querySelector('i');
+function syncTrack(){const max=rr.scrollWidth-rr.clientWidth,w=rTrack.clientWidth,tw=Math.max(40,w*rr.clientWidth/Math.max(rr.scrollWidth,1));
+  rTrack.style.visibility=max>2?'':'hidden';rThumb.style.width=tw+'px';rThumb.style.transform=`translateX(${max>0?(rr.scrollLeft/max)*(w-tw):0}px)`}
+rr.addEventListener('scroll',syncTrack,{passive:true});addEventListener('resize',syncTrack);syncTrack();
+rTrack.addEventListener('pointerdown',e=>{e.preventDefault();rTrack.setPointerCapture(e.pointerId);rTrack.classList.add('dragging');rr.classList.add('dragging');
+  const b=rTrack.getBoundingClientRect(),tw=rThumb.offsetWidth;const to=x=>{const max=rr.scrollWidth-rr.clientWidth;rr.scrollLeft=Math.min(1,Math.max(0,(x-b.left-tw/2)/(b.width-tw)))*max};
+  to(e.clientX);const mv=ev=>to(ev.clientX);const up=()=>{rTrack.classList.remove('dragging');rr.classList.remove('dragging');rTrack.removeEventListener('pointermove',mv);rTrack.removeEventListener('pointerup',up);rTrack.removeEventListener('pointercancel',up)};
+  rTrack.addEventListener('pointermove',mv);rTrack.addEventListener('pointerup',up);rTrack.addEventListener('pointercancel',up)});
+/* drag the strip itself with the mouse */
+(()=>{let x0=0,s0=0,down=false,moved=false;
+  rr.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;x0=e.clientX;s0=rr.scrollLeft});
+  addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-x0;if(!moved&&Math.abs(dx)>6){moved=true;rr.classList.add('dragging')}if(moved){e.preventDefault();rr.scrollLeft=s0-dx}});
+  addEventListener('pointerup',()=>{if(!down)return;down=false;if(moved){rr.classList.remove('dragging');const c=rr.querySelector('.vcard'),g=c.offsetWidth+parseFloat(getComputedStyle(rr).columnGap||24);rr.scrollTo({left:Math.round(rr.scrollLeft/g)*g,behavior:reduce?'auto':'smooth'})}});
+  rr.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  rr.addEventListener('dragstart',e=>e.preventDefault())})();
 
 /* services */
 const svc=document.getElementById('svc');
@@ -748,16 +779,22 @@ const cio=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)retur
   const t0=performance.now();const step=t=>{const p=Math.min(1,(t-t0)/1400);e.target.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p===1&&n>5?'+':'');if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.5});
 document.querySelectorAll('[data-count]').forEach(el=>{el.textContent=el.dataset.count+(+el.dataset.count>5?'+':'');cio.observe(el)});
 
-/* custom cursor */
-const cur=document.querySelector('.cursor'),curT=cur.querySelector('span');
-let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,curHint='';
+/* custom cursor: dot follows exactly, ring eases behind */
+const cur=document.querySelector('.cursor'),curT=cur.querySelector('span'),dot=document.querySelector('.cursor-dot');
+let mx=innerWidth/2,my=innerHeight/2,cx=mx,cy=my,curHint='',curSeen=false;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 if(fine){
   document.body.classList.add('has-cursor');
-  addEventListener('mousemove',e=>{mx=e.clientX;my=e.clientY});
+  const show=on=>document.body.classList.toggle('cur-on',on);
+  addEventListener('pointermove',e=>{if(e.pointerType&&e.pointerType!=='mouse')return;mx=e.clientX;my=e.clientY;
+    if(!curSeen){curSeen=true;cx=mx;cy=my}
+    const de=document.documentElement;show(mx<de.clientWidth&&my<de.clientHeight);/* hide over the browser's own scrollbar */
+    dot.style.transform=`translate3d(${mx}px,${my}px,0)`},{passive:true});
+  document.documentElement.addEventListener('mouseleave',()=>show(false));
+  addEventListener('blur',()=>show(false));
+  addEventListener('pointerdown',()=>cur.classList.add('down'));addEventListener('pointerup',()=>cur.classList.remove('down'));
   document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-cursor]');const label=t?t.dataset.cursor:curHint;cur.classList.toggle('big',!!label);if(label)curT.textContent=label});
 }
-
 
 /* ---------- intro: title card, then letterbox opens ---------- */
 (()=>{const intro=document.getElementById('intro');let seen=false;try{seen=sessionStorage.getItem('introSeen')==='1'}catch(_){}
@@ -766,7 +803,7 @@ if(fine){
   intro.addEventListener('click',end);setTimeout(end,1700)})();
 
 /* ---------- language: English / Deutsch ---------- */
-const TR_DE={"Reel": "Reel", "Work": "Arbeiten", "Reels": "Reels", "Services": "Leistungen", "About": "Über mich", "Story": "Geschichte", "Contact": "Kontakt", "Booking 2027": "Buchbar 2027", "savaneluri@gmail.com<br>Based in Germany · Available across Europe": "savaneluri@gmail.com<br>Sitz in Deutschland · Verfügbar in ganz Europa", "Move · Scroll · Hover a frame": "Bewegen · Scrollen · Über ein Bild fahren", "Cinematographer <span class=\"dot\">/</span> Weddings, brands &amp; stories": "Kameramann <span class=\"dot\">/</span> Hochzeiten, Marken &amp; Geschichten", "Based in Germany · Available across Europe": "Sitz in Deutschland · Verfügbar in ganz Europa", "Weddings": "Hochzeiten", "Church": "Kirche", "Travel": "Reisen", "Brand films": "Markenfilme", "Color grade": "Color Grading", "Now booking 2027": "Jetzt buchen für 2027", "Let's shoot": "Lass uns drehen", "Moments that <span class=\"out\">matter</span>": "Momente, die <span class=\"out\">bleiben</span>", "Vows and first kisses, a wine commercial in the vineyards, the Alps, the Himalaya, an Audi quattro and a lot of sunsets. Thirty-eight seconds from this year's work.": "Eheversprechen und erste Küsse, ein Weinwerbefilm in den Weinbergen, die Alpen, der Himalaya, ein Audi quattro und viele Sonnenuntergänge. Achtunddreißig Sekunden aus meiner Arbeit dieses Jahres.", "Watch full screen": "Im Vollbild ansehen", "PLAY SHOWREEL · 2026 · PLAY SHOWREEL · 2026 ·": "SHOWREEL ANSEHEN · 2026 · SHOWREEL ANSEHEN · 2026 ·", "A camera · Sony α7S III": "A-Kamera · Sony α7S III", "B camera · Sony ZV-E10": "B-Kamera · Sony ZV-E10", "Edit &amp; grade · DaVinci Resolve · Premiere Pro · After Effects · CapCut": "Schnitt &amp; Grading · DaVinci Resolve · Premiere Pro · After Effects · CapCut", "Selected work": "Ausgewählte Arbeiten", "Films I've <span class=\"out\">made</span>": "Meine <span class=\"out\">Filme</span>", "Vertical · 9:16": "Hochformat · 9:16", "Made for <span class=\"out\">Reels</span>": "Gemacht für <span class=\"out\">Reels</span>", "What I <span class=\"out\">shoot</span>": "Was ich <span class=\"out\">filme</span>", "Behind the <span class=\"out\">lens</span>": "Hinter der <span class=\"out\">Kamera</span>", "I'm Savan, a filmmaker from India, now based in Germany, filming the days people never want to forget.": "Ich bin Savan, Filmemacher aus Indien und heute in Deutschland zu Hause. Ich filme die Tage, die man nie vergessen möchte.", "Weddings, church services, events, brands and the occasional film of my own. I shoot anywhere in Germany and travel across the EU. What started as a hobby is now my work, and it's still the most fun I know.": "Hochzeiten, Gottesdienste, Events, Marken und ab und zu ein eigener Film. Ich drehe überall in Deutschland und reise durch die ganze EU. Was als Hobby begann, ist heute mein Beruf, und es macht mir immer noch am meisten Spaß.", "Read my story ↓": "Meine Geschichte lesen ↓", "Films on this site": "Filme auf dieser Seite", "Ready to travel": "Reisebereit", "Delivery": "Lieferung", "On location · Alps": "Vor Ort · Alpen", "My story": "Meine Geschichte", "From a hobby<br>to <span class=\"out\">a calling</span>": "Vom Hobby<br>zur <span class=\"out\">Berufung</span>", "Chapter 01 · India": "Kapitel 01 · Indien", "Where it started": "Wo alles begann", "I'm from India. Long before anyone paid me to shoot, I was the one holding the camera on trips, on the road and at every family gathering. It began as a hobby, just for the joy of catching a moment the way it felt.": "Ich komme aus Indien. Lange bevor mich jemand fürs Filmen bezahlt hat, war ich derjenige mit der Kamera: auf Reisen, unterwegs und bei jedem Familienfest. Es begann als Hobby, aus reiner Freude daran, einen Moment so festzuhalten, wie er sich angefühlt hat.", "Chapter 02 · The hobby": "Kapitel 02 · Das Hobby", "Chasing the light": "Dem Licht hinterher", "Sunrises, mountain passes, night rides and long walks at golden hour. I filmed whatever moved me, learned by doing, and shared it on my channel. Every film taught me something new about light, rhythm and patience.": "Sonnenaufgänge, Bergpässe, nächtliche Fahrten und lange Spaziergänge zur goldenen Stunde. Ich habe gefilmt, was mich bewegt hat, durch Ausprobieren gelernt und es auf meinem Kanal geteilt. Jeder Film hat mir etwas Neues über Licht, Rhythmus und Geduld beigebracht.", "Chapter 03 · Going pro": "Kapitel 03 · Der Schritt zum Profi", "From hobby to craft": "Vom Hobby zum Handwerk", "In Germany the hobby became my work. People began trusting me with their weddings, their churches, their events and their brands, from wood-panelled wedding halls to Franconian vineyards. It's still as much fun as the first day.": "In Deutschland wurde aus dem Hobby mein Beruf. Menschen haben mir ihre Hochzeiten, ihre Gemeinden, ihre Events und ihre Marken anvertraut, von holzgetäfelten Trausälen bis zu fränkischen Weinbergen. Es macht immer noch so viel Spaß wie am ersten Tag.", "Chapter 04 · Faith": "Kapitel 04 · Glaube", "I'm a believer": "Ich bin gläubig", "My faith is at the centre of who I am. It shapes how I see people and how I tell their stories, and it's why church and faith films mean so much to me. Some of my favourite work, like Exodus 14:14 and Daily Bread, comes from that place.": "Mein Glaube steht im Mittelpunkt meines Lebens. Er prägt, wie ich Menschen sehe und ihre Geschichten erzähle, und deshalb bedeuten mir Kirchen- und Glaubensfilme so viel. Einige meiner liebsten Arbeiten, wie Exodus 14:14 und Daily Bread, sind daraus entstanden.", "Chapter 05 · What's next": "Kapitel 05 · Wie es weitergeht", "Let's make it together": "Lass es uns gemeinsam machen", "Today I'm based in Germany and ready to travel anywhere in Europe. Weddings, events, brand films or a story of your own: if you want to create something worth watching, write to me. I'd love to hear from you.": "Heute lebe ich in Deutschland und reise gern überallhin in Europa. Hochzeiten, Events, Markenfilme oder deine ganz eigene Geschichte: Wenn du etwas Sehenswertes schaffen willst, schreib mir. Ich freue mich, von dir zu hören.", "Start a project →": "Projekt starten →", "Let's make<br>something <span class=\"out\">worth</span><br>watching": "Lass uns<br>etwas <span class=\"out\">Großes</span><br>drehen", "Copy email": "E-Mail kopieren", "I'm based in Germany and happy to travel anywhere in the EU. Tell me about your day or your project, and I'll reply with ideas and a quote. Want to make a film together? I'm up for that too.": "Ich lebe in Deutschland und reise gern überallhin in der EU. Erzähl mir von deinem Tag oder deinem Projekt, und ich melde mich mit Ideen und einem Angebot. Lust, zusammen einen Film zu machen? Bin dabei.", "<b>01</b>Date": "<b>01</b>Datum", "<b>02</b>Location": "<b>02</b>Ort", "<b>03</b>What to film": "<b>03</b>Was gefilmt wird", "<b>04</b>Your budget": "<b>04</b>Dein Budget", "Based in Germany · Filming across Europe": "Sitz in Deutschland · Drehs in ganz Europa", "Back to top ↑": "Nach oben ↑", "Story photos via Unsplash": "Fotos in der Geschichte über Unsplash", "Close ✕": "Schließen ✕", "Cinematographer": "Kameramann", "Play with sound": "Mit Ton abspielen", "Next film": "Nächster Film", "Your story<br><span class=\"out\">here</span>": "Deine Geschichte<br><span class=\"out\">hier</span>", "Booking 2027 · Get in touch →": "Buchbar 2027 · Kontakt aufnehmen →", "All": "Alle", "Weddings, church &amp; events": "Hochzeiten, Kirche &amp; Events", "Brand": "Marken", "Short films": "Kurzfilme", "Travel &amp; moto": "Reisen &amp; Motorrad", "Weddings · Brands · Stories": "Hochzeiten · Marken · Geschichten", "Wedding film": "Hochzeitsfilm", "Lakeside baptism": "Taufe am See", "Automotive spec": "Automobil-Spot", "Short film": "Kurzfilm", "Faith short": "Glaubens-Kurzfilm", "Rothenburg · Travel": "Rothenburg · Reise", "Moto film": "Motorradfilm", "Portrait film": "Porträtfilm", "Mood film": "Stimmungsfilm", "Hiking film": "Wanderfilm", "Café promo · Reel": "Café-Werbung · Reel", "Streetwear · Reel": "Streetwear · Reel", "Party · Reel": "Party · Reel", "Moto · Reel": "Motorrad · Reel", "Wine commercial": "Weinwerbung", "Alps hiking film": "Wanderfilm in den Alpen", "Event film": "Eventfilm", "Church · Reel": "Kirche · Reel", "Faith · Reel": "Glaube · Reel", "Travel · Reel": "Reise · Reel", "Himalaya road trip · Travel": "Roadtrip im Himalaya · Reise", "Wedding films": "Hochzeitsfilme", "Church &amp; faith events": "Kirche &amp; Glaubens-Events", "Events &amp; celebrations": "Events &amp; Feiern", "Brand &amp; commercial films": "Marken- &amp; Werbefilme", "Travel &amp; tourism": "Reise &amp; Tourismus", "Color grading": "Color Grading", "Ceremony, vows, speeches and the quiet moments in between. A cinematic highlight film plus the full ceremony, delivered in 4K.": "Trauung, Gelübde, Reden und die stillen Momente dazwischen. Ein cineastischer Highlight-Film plus die komplette Trauung, geliefert in 4K.", "Services, baptisms, worship nights and conferences. Respectful, unobtrusive coverage that captures what the day meant to the community.": "Gottesdienste, Taufen, Lobpreisabende und Konferenzen. Respektvolle, unauffällige Begleitung, die festhält, was der Tag für die Gemeinde bedeutet hat.", "Birthdays, engagements, parties and community events, filmed with a small footprint and cut into a film people actually rewatch.": "Geburtstage, Verlobungen, Partys und Gemeindeveranstaltungen, unauffällig gefilmt und zu einem Film geschnitten, den man wirklich wieder anschaut.", "Short films for small businesses and creators: launches, behind the scenes and social ads, sized for web and Reels.": "Kurzfilme für kleine Unternehmen und Creator: Launches, Behind the Scenes und Social Ads, passend für Web und Reels.", "Destination films for hotels and tour operators, built on the same eye for light I use on my own channel.": "Destination-Filme für Hotels und Reiseveranstalter, mit demselben Blick für Licht wie auf meinem eigenen Kanal.", "Look development and finishing for your footage or mine, from S-Log3 to a warm, filmic final image.": "Look-Entwicklung und Finishing für dein Material oder meins, von S-Log3 bis zum warmen, filmischen Endbild."};
+const TR_DE={"Reel": "Reel", "Work": "Arbeiten", "Reels": "Reels", "Services": "Leistungen", "About": "Über mich", "Story": "Geschichte", "Contact": "Kontakt", "Booking 2027": "Buchbar 2027", "savaneluri@gmail.com<br>Based in Germany · Available across Europe": "savaneluri@gmail.com<br>Sitz in Deutschland · Verfügbar in ganz Europa", "Move · Scroll · Hover a frame": "Bewegen · Scrollen · Über ein Bild fahren", "Cinematographer <span class=\"dot\">/</span> Weddings, brands &amp; stories": "Kameramann <span class=\"dot\">/</span> Hochzeiten, Marken &amp; Geschichten", "Based in Germany · Available across Europe": "Sitz in Deutschland · Verfügbar in ganz Europa", "Weddings": "Hochzeiten", "Church": "Kirche", "Travel": "Reisen", "Brand films": "Markenfilme", "Color grade": "Color Grading", "Now booking 2027": "Jetzt buchen für 2027", "Let's shoot": "Lass uns drehen", "Moments that <span class=\"out\">matter</span>": "Momente, die <span class=\"out\">bleiben</span>", "Weddings, church films, brand work and journeys from the Alps to the Himalaya. Thirty-eight seconds from this year's work.": "Hochzeiten, Kirchenfilme, Markenarbeit und Reisen von den Alpen bis zum Himalaya. Achtunddreißig Sekunden aus meiner Arbeit dieses Jahres.", "Watch full screen": "Im Vollbild ansehen", "PLAY SHOWREEL · 2026 · PLAY SHOWREEL · 2026 ·": "SHOWREEL ANSEHEN · 2026 · SHOWREEL ANSEHEN · 2026 ·", "A camera · Sony α7S III": "A-Kamera · Sony α7S III", "B camera · Sony ZV-E10": "B-Kamera · Sony ZV-E10", "Edit &amp; grade · DaVinci Resolve · Premiere Pro · After Effects · CapCut": "Schnitt &amp; Grading · DaVinci Resolve · Premiere Pro · After Effects · CapCut", "Selected work": "Ausgewählte Arbeiten", "Films I've <span class=\"out\">made</span>": "Meine <span class=\"out\">Filme</span>", "Vertical · 9:16": "Hochformat · 9:16", "Made for <span class=\"out\">Reels</span>": "Gemacht für <span class=\"out\">Reels</span>", "What I <span class=\"out\">shoot</span>": "Was ich <span class=\"out\">filme</span>", "Behind the <span class=\"out\">lens</span>": "Hinter der <span class=\"out\">Kamera</span>", "I'm Savan, a filmmaker from India, now based in Germany, filming the days people never want to forget.": "Ich bin Savan, Filmemacher aus Indien und heute in Deutschland zu Hause. Ich filme die Tage, die man nie vergessen möchte.", "Weddings, church services, events, brands and the occasional film of my own. I shoot anywhere in Germany and travel across the EU. What started as a hobby is now my work, and it's still the most fun I know.": "Hochzeiten, Gottesdienste, Events, Marken und ab und zu ein eigener Film. Ich drehe überall in Deutschland und reise durch die ganze EU. Was als Hobby begann, ist heute mein Beruf, und es macht mir immer noch am meisten Spaß.", "Read my story ↓": "Meine Geschichte lesen ↓", "Films on this site": "Filme auf dieser Seite", "Ready to travel": "Reisebereit", "Delivery": "Lieferung", "On location · Alps": "Vor Ort · Alpen", "My story": "Meine Geschichte", "From a hobby<br>to <span class=\"out\">a calling</span>": "Vom Hobby<br>zur <span class=\"out\">Berufung</span>", "Chapter 01 · India": "Kapitel 01 · Indien", "Where it started": "Wo alles begann", "I'm from India. Long before anyone paid me to shoot, I was the one holding the camera on trips, on the road and at every family gathering. It began as a hobby, just for the joy of catching a moment the way it felt.": "Ich komme aus Indien. Lange bevor mich jemand fürs Filmen bezahlt hat, war ich derjenige mit der Kamera: auf Reisen, unterwegs und bei jedem Familienfest. Es begann als Hobby, aus reiner Freude daran, einen Moment so festzuhalten, wie er sich angefühlt hat.", "Chapter 02 · The hobby": "Kapitel 02 · Das Hobby", "Chasing the light": "Dem Licht hinterher", "Sunrises, mountain passes, night rides and long walks at golden hour. I filmed whatever moved me, learned by doing, and shared it on my channel. Every film taught me something new about light, rhythm and patience.": "Sonnenaufgänge, Bergpässe, nächtliche Fahrten und lange Spaziergänge zur goldenen Stunde. Ich habe gefilmt, was mich bewegt hat, durch Ausprobieren gelernt und es auf meinem Kanal geteilt. Jeder Film hat mir etwas Neues über Licht, Rhythmus und Geduld beigebracht.", "Chapter 03 · Going pro": "Kapitel 03 · Der Schritt zum Profi", "From hobby to craft": "Vom Hobby zum Handwerk", "In Germany the hobby became my work. People began trusting me with their weddings, their churches, their events and their brands, from wood-panelled wedding halls to Franconian vineyards. It's still as much fun as the first day.": "In Deutschland wurde aus dem Hobby mein Beruf. Menschen haben mir ihre Hochzeiten, ihre Gemeinden, ihre Events und ihre Marken anvertraut, von holzgetäfelten Trausälen bis zu fränkischen Weinbergen. Es macht immer noch so viel Spaß wie am ersten Tag.", "Chapter 04 · Faith": "Kapitel 04 · Glaube", "I'm a believer": "Ich bin gläubig", "My faith is at the centre of who I am. It shapes how I see people and how I tell their stories, and it's why church and faith films mean so much to me. Some of my favourite work, like Exodus 14:14 and Daily Bread, comes from that place.": "Mein Glaube steht im Mittelpunkt meines Lebens. Er prägt, wie ich Menschen sehe und ihre Geschichten erzähle, und deshalb bedeuten mir Kirchen- und Glaubensfilme so viel. Einige meiner liebsten Arbeiten, wie Exodus 14:14 und Daily Bread, sind daraus entstanden.", "Chapter 05 · What's next": "Kapitel 05 · Wie es weitergeht", "Let's make it together": "Lass es uns gemeinsam machen", "Today I'm based in Germany and ready to travel anywhere in Europe. Weddings, events, brand films or a story of your own: if you want to create something worth watching, write to me. I'd love to hear from you.": "Heute lebe ich in Deutschland und reise gern überallhin in Europa. Hochzeiten, Events, Markenfilme oder deine ganz eigene Geschichte: Wenn du etwas Sehenswertes schaffen willst, schreib mir. Ich freue mich, von dir zu hören.", "Start a project →": "Projekt starten →", "Let's make<br>something <span class=\"out\">worth</span><br>watching": "Lass uns<br>etwas <span class=\"out\">Großes</span><br>drehen", "Copy email": "E-Mail kopieren", "I'm based in Germany and happy to travel anywhere in the EU. Tell me about your day or your project, and I'll reply with ideas and a quote. Want to make a film together? I'm up for that too.": "Ich lebe in Deutschland und reise gern überallhin in der EU. Erzähl mir von deinem Tag oder deinem Projekt, und ich melde mich mit Ideen und einem Angebot. Lust, zusammen einen Film zu machen? Bin dabei.", "<b>01</b>Date": "<b>01</b>Datum", "<b>02</b>Location": "<b>02</b>Ort", "<b>03</b>What to film": "<b>03</b>Was gefilmt wird", "<b>04</b>Your budget": "<b>04</b>Dein Budget", "Based in Germany · Filming across Europe": "Sitz in Deutschland · Drehs in ganz Europa", "Back to top ↑": "Nach oben ↑", "Story photos via Unsplash": "Fotos in der Geschichte über Unsplash", "Close ✕": "Schließen ✕", "Cinematographer": "Kameramann", "Play with sound": "Mit Ton abspielen", "Next film": "Nächster Film", "Your story<br><span class=\"out\">here</span>": "Deine Geschichte<br><span class=\"out\">hier</span>", "Booking 2027 · Get in touch →": "Buchbar 2027 · Kontakt aufnehmen →", "All": "Alle", "Weddings, church &amp; events": "Hochzeiten, Kirche &amp; Events", "Brand": "Marken", "Short films": "Kurzfilme", "Travel &amp; moto": "Reisen &amp; Motorrad", "Weddings · Brands · Stories": "Hochzeiten · Marken · Geschichten", "Wedding film": "Hochzeitsfilm", "Lakeside baptism": "Taufe am See", "Automotive spec": "Automobil-Spot", "Short film": "Kurzfilm", "Faith short": "Glaubens-Kurzfilm", "Rothenburg · Travel": "Rothenburg · Reise", "Moto film": "Motorradfilm", "Portrait film": "Porträtfilm", "Mood film": "Stimmungsfilm", "Hiking film": "Wanderfilm", "Café promo · Reel": "Café-Werbung · Reel", "Streetwear · Reel": "Streetwear · Reel", "Thrift start-up · Brand promo": "Thrift-Start-up · Markenpromo", "Art studio promo · Bangalore": "Kunststudio-Promo · Bangalore", "Moto · Reel": "Motorrad · Reel", "Wine commercial": "Weinwerbung", "Alps hiking film": "Wanderfilm in den Alpen", "Event film": "Eventfilm", "Church · Reel": "Kirche · Reel", "Faith · Reel": "Glaube · Reel", "Travel · Reel": "Reise · Reel", "Himalaya road trip · Travel": "Roadtrip im Himalaya · Reise", "Wedding films": "Hochzeitsfilme", "Church &amp; faith events": "Kirche &amp; Glaubens-Events", "Events &amp; celebrations": "Events &amp; Feiern", "Brand &amp; commercial films": "Marken- &amp; Werbefilme", "Travel &amp; tourism": "Reise &amp; Tourismus", "Color grading": "Color Grading", "Ceremony, vows, speeches and the quiet moments in between. A cinematic highlight film plus the full ceremony, delivered in 4K.": "Trauung, Gelübde, Reden und die stillen Momente dazwischen. Ein cineastischer Highlight-Film plus die komplette Trauung, geliefert in 4K.", "Services, baptisms, worship nights and conferences. Respectful, unobtrusive coverage that captures what the day meant to the community.": "Gottesdienste, Taufen, Lobpreisabende und Konferenzen. Respektvolle, unauffällige Begleitung, die festhält, was der Tag für die Gemeinde bedeutet hat.", "Birthdays, engagements, parties and community events, filmed with a small footprint and cut into a film people actually rewatch.": "Geburtstage, Verlobungen, Partys und Gemeindeveranstaltungen, unauffällig gefilmt und zu einem Film geschnitten, den man wirklich wieder anschaut.", "Short films for small businesses and creators: launches, behind the scenes and social ads, sized for web and Reels.": "Kurzfilme für kleine Unternehmen und Creator: Launches, Behind the Scenes und Social Ads, passend für Web und Reels.", "Destination films for hotels and tour operators, built on the same eye for light I use on my own channel.": "Destination-Filme für Hotels und Reiseveranstalter, mit demselben Blick für Licht wie auf meinem eigenen Kanal.", "Look development and finishing for your footage or mine, from S-Log3 to a warm, filmic final image.": "Look-Entwicklung und Finishing für dein Material oder meins, von S-Log3 bis zum warmen, filmischen Endbild."};
 const trEls=()=>[...document.querySelectorAll('[data-tr]')];
 trEls().forEach(el=>{el._en=el.innerHTML});
 let LANG='en';
@@ -814,28 +851,26 @@ function storyScroll(){
   const tot=last.bottom-first.top-vh*.5;chBar.style.transform=`scaleX(${Math.min(1,Math.max(0,(vh*.5-first.top)/tot))})`;
 }
 
-/* ---------- scroll progress, marquee skew, portrait parallax ---------- */
+/* ---------- scroll progress, portrait parallax ---------- */
 const prog=document.getElementById('prog'),marqs=[...document.querySelectorAll('.marquee')],pimgs=[...document.querySelectorAll('.portrait img')];
-let lastY=scrollY,skew=0;
+let lastY=scrollY;
 function onScroll(){
   const h=document.documentElement.scrollHeight-innerHeight;prog.style.transform=`scaleX(${h>0?scrollY/h:0})`;
   storyScroll();
-  if(!reduce){const v=scrollY-lastY;skew+=(Math.max(-12,Math.min(12,v*.25))-skew)*.5;marqs.forEach(m=>m.style.transform=`skewX(${-skew}deg)`);
-    pimgs.forEach((im,k)=>{const r=im.parentElement.getBoundingClientRect();const c=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${c*(k?-30:24)}px) scale(1.08)`})}
+  if(!reduce){pimgs.forEach((im,k)=>{const r=im.parentElement.getBoundingClientRect();const c=(r.top+r.height/2-innerHeight/2)/innerHeight;im.style.transform=`translateY(${c*(k?-30:24)}px) scale(1.08)`})}
   lastY=scrollY}
 addEventListener('scroll',()=>requestAnimationFrame(onScroll),{passive:true});
-setInterval(()=>{if(Math.abs(skew)>.05){skew*=.6;marqs.forEach(m=>m.style.transform=`skewX(${-skew}deg)`)}},120);
 onScroll();
 
 /* ---------- magnetic buttons ---------- */
 if(fine&&!reduce){document.querySelectorAll('.btn,.chip,.brand').forEach(b=>{
-  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.25}px,${(e.clientY-r.top-r.height/2)*.35}px)`});
-  b.addEventListener('mouseleave',()=>{b.style.transition='transform .6s cubic-bezier(.16,1,.3,1)';b.style.transform='';setTimeout(()=>b.style.transition='',600)})})}
+  b.addEventListener('mousemove',e=>{const r=b.getBoundingClientRect();b.style.transform=`translate(${(e.clientX-r.left-r.width/2)*.18}px,${(e.clientY-r.top-r.height/2)*.25}px)`});
+  b.addEventListener('mouseleave',()=>{b.style.transform=''})})}
 
 
 /* ---------- mobile: menu + in-view autoplay ---------- */
 (()=>{const btn=document.getElementById('menuBtn'),mm=document.getElementById('mmenu');
-  const set=o=>{mm.hidden=!o;btn.setAttribute('aria-expanded',o);btn.textContent=o?UI[LANG].close:UI[LANG].menu;document.body.classList.toggle('menu-open',o)};
+  const set=o=>{mm.hidden=!o;btn.setAttribute('aria-expanded',o);btn.textContent=o?UI[LANG].close:UI[LANG].menu;document.body.classList.toggle('menu-open',o);lockScroll(o)};
   btn.addEventListener('click',()=>set(mm.hidden));mm.addEventListener('click',e=>{if(e.target.closest('a'))set(false)});
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!mm.hidden)set(false)});
   if(!matchMedia('(hover:none), (max-width:760px)').matches||reduce)return;
@@ -853,7 +888,7 @@ const hero=document.querySelector('.hero'),canvas=document.getElementById('stage
 let renderer,scene,camera,ring,frames=[],ray,mouse={x:-9,y:-9,set(a,b){this.x=a;this.y=b}},hovered=null,heroVisible=true;
 function initThree(){
   try{renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:false})}catch(e){return false}
-  renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+  renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));
   renderer.setClearColor(0x0d0c0b,1);
   if('outputEncoding' in renderer)renderer.outputEncoding=THREE.sRGBEncoding;
   scene=new THREE.Scene();scene.fog=new THREE.Fog(0x0d0c0b,9,20);
@@ -890,15 +925,16 @@ hero.addEventListener('mouseleave',()=>{mouse.set(-9,-9)});
 hero.addEventListener('click',()=>{if(hovered)openFilm(hovered.userData.film)});
 new IntersectionObserver(([e])=>heroVisible=e.isIntersecting).observe(hero);
 
-let rot=0,vel=reduce?0:.0016,lastScroll=scrollY,camX=0,camY=.6,t0=performance.now();
+let rot=0,vel=reduce?0:.0016,lastScroll=scrollY,camX=0,camY=.6,t0=performance.now(),lastNow=t0;
 const navEl=document.querySelector('.nav');
 addEventListener('scroll',()=>{navEl.classList.toggle('solid',scrollY>hero.clientHeight*.8);const d=scrollY-lastScroll;lastScroll=scrollY;if(!reduce)vel+=d*.00012},{passive:true});
 
 function loop(now){
-  const t=(now-t0)/1000;
+  const t=(now-t0)/1000,dt=Math.min(.05,(now-lastNow)/1000);lastNow=now;
+  if(lenis)lenis.raf(now);
   tcEl.textContent=fmt(t);
   reelTc.textContent=fmt(reelV.currentTime||0);
-  cx+=(mx-cx)*.18;cy+=(my-cy)*.18;cur.style.transform=`translate(${cx}px,${cy}px)`;
+  if(fine){const k=1-Math.pow(.8,dt*60);cx+=(mx-cx)*k;cy+=(my-cy)*k;cur.style.transform=`translate3d(${cx}px,${cy}px,0)`}
   if(ok&&heroVisible){
     vel+=((reduce?0:.0016)-vel)*.04;rot+=vel;ring.rotation.y=rot;
     const inside=mouse.x>-2;
